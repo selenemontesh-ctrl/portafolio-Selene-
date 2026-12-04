@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio personal de Selene Montes — Estudiante de 4.º semestre de Ingeniería Biológica, apasionada por la medicina, la genética, la robótica y la inteligencia artificial." />
+  <title>Selene Montes | Ingeniería Biológica · Genética &amp; STEM</title>
+
+  <!-- Tipografías elegantes con respaldo automático del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       Variables de diseño (paleta bio-científica + STEM)
+       ========================================================= */
+    :root {
+      --bg: #071015;
+      --bg-alt: #0b1820;
+      --surface: rgba(16, 33, 43, 0.72);
+      --surface-solid: #10212b;
+      --surface-hover: rgba(22, 46, 59, 0.88);
+      --text: #f1f7f9;
+      --muted: #9eb6c2;
+      --accent: #2dd4bf;        /* Verde azulado bioluminiscente */
+      --accent-2: #818cf8;      /* Índigo tecnológico (IA / Robótica) */
+      --accent-3: #fb7185;      /* Rosa coral sutil (Medicina) */
+      --border: rgba(158, 182, 194, 0.16);
+      --border-strong: rgba(45, 212, 191, 0.35);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --max-width: 1120px;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Fraunces", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo atmosférico con halos orgánicos */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.45;
+    }
+
+    body::before {
+      width: 520px;
+      height: 520px;
+      top: -140px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.32), transparent 70%);
+    }
+
+    body::after {
+      width: 480px;
+      height: 480px;
+      bottom: -140px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.28), transparent 70%);
+    }
+
+    /* Cuadrícula científica sutil en el fondo */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       Navegación flotante
+       ========================================================= */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      margin-top: 14px;
+    }
+
+    .nav-shell {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(11, 24, 32, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(129, 140, 248, 0.25));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-links a {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-cta {
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent), #14b8a6);
+      color: #042024;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(45, 212, 191, 0.28);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* =========================================================
+       Hero
+       ========================================================= */
+    .hero {
+      padding: 5.5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 1.35rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent) 0%, #67e8f9 45%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-lead strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .mini-tag {
+      font-size: 0.82rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background-color 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #22d3ee);
+      color: #042024;
+      box-shadow: 0 10px 28px rgba(45, 212, 191, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(45, 212, 191, 0.36);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Tarjeta visual derecha del Hero */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(16, 33, 43, 0.9), rgba(10, 22, 29, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(45, 212, 191, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+
+    .dna-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.15rem;
+      border-radius: 16px;
+      background: rgba(7, 16, 21, 0.65);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .dna-banner-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .dna-banner-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    .dna-svg {
+      width: 56px;
+      height: 56px;
+      color: var(--accent);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem;
+    }
+
+    .stat-box.full {
+      grid-column: 1 / -1;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* =========================================================
+       Secciones generales
+       ========================================================= */
+    section.block {
+      padding: 4.5rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.25rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.5vw, 2.55rem);
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* =========================================================
+       Sobre mí + Pilares
+       ========================================================= */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      transition: border-color 0.25s, transform 0.25s, background-color 0.25s;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .about-copy p + p {
+      margin-top: 1rem;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .about-copy strong {
+      color: var(--text);
+    }
+
+    .pillars {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .pillar-card {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.25rem 1.35rem;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .pillar-card:hover {
+      transform: translateX(4px);
+      border-color: var(--border-strong);
+    }
+
+    .pillar-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .icon-bio {
+      background: rgba(45, 212, 191, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+    }
+
+    .icon-med {
+      background: rgba(251, 113, 133, 0.14);
+      color: var(--accent-3);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+    }
+
+    .icon-stem {
+      background: rgba(129, 140, 248, 0.15);
+      color: var(--accent-2);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       Formación y Certificaciones (Línea de tiempo)
+       ========================================================= */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 1.25rem;
+      padding-left: 1.75rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2), rgba(158, 182, 194, 0.2));
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.75rem;
+      top: 1.75rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.5);
+    }
+
+    .timeline-item.stem::before {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.5);
+    }
+
+    .timeline-meta {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12);
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .timeline-item.stem .timeline-meta {
+      background: rgba(129, 140, 248, 0.15);
+      color: var(--accent-2);
+    }
+
+    .timeline-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-place {
+      font-size: 0.94rem;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* =========================================================
+       Habilidades
+       ========================================================= */
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-group h3 {
+      font-size: 1.12rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .chip {
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      background: rgba(45, 212, 191, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       Proyectos con filtro interactivo
+       ========================================================= */
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      background: rgba(45, 212, 191, 0.12);
+      color: var(--accent);
+    }
+
+    .project-tag.stem {
+      background: rgba(129, 140, 248, 0.15);
+      color: var(--accent-2);
+    }
+
+    .project-tag.med {
+      background: rgba(251, 113, 133, 0.14);
+      color: var(--accent-3);
+    }
+
+    .project-card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .project-links a {
+      color: var(--accent);
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       Visión, Certificado destacado, Idiomas y Colaboración
+       ========================================================= */
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .vision-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .vision-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .vision-step {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .vision-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .vision-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .cert-spotlight {
+      margin-top: 2rem;
+      padding: 1.85rem;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(129, 140, 248, 0.14), rgba(45, 212, 191, 0.08));
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .cert-spotlight h3 {
+      font-size: 1.3rem;
+      margin: 0.4rem 0 0.6rem;
+    }
+
+    .cert-spotlight p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cert-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .cert-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(7, 16, 21, 0.55);
+      border: 1px solid var(--border);
+    }
+
+    .skills-columns.three-cols {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .project-meta-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .project-meta-list li {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .collab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .collab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .collab-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .collab-card h3 {
+      font-size: 1.05rem;
+      margin: 0.6rem 0 0.4rem;
+    }
+
+    .collab-card p {
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    /* Formulario en contacto */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 2rem;
+      text-align: left;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-info-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+      margin: 1.4rem 0;
+    }
+
+    .contact-info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      background: rgba(7, 16, 21, 0.55);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .contact-info-list span:first-child {
+      color: var(--muted);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.9rem;
+      background: rgba(7, 16, 21, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.45rem;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .form-field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(16, 33, 43, 0.8);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      font-size: 0.86rem;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
+    /* =========================================================
+       Contacto y Footer
+       ========================================================= */
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 2.75rem 2.25rem;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(16, 33, 43, 0.9), rgba(11, 24, 32, 0.95));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top center, rgba(45, 212, 191, 0.14), transparent 60%);
+      pointer-events: none;
+    }
+
+    .contact-panel p {
+      max-width: 560px;
+      margin: 0.85rem 0 1.4rem;
+      color: var(--muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .social-links {
+      list-style: none;
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .social-links a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .copy-feedback {
+      font-size: 0.85rem;
+      color: var(--accent);
+      min-height: 1.3em;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    /* =========================================================
+       Animaciones de aparición
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* =========================================================
+       Responsive
+       ========================================================= */
+    @media (max-width: 960px) {
+      .vision-grid,
+      .skills-columns.three-cols,
+      .cert-spotlight,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 3.5rem;
+      }
+
+      .about-layout,
+      .skills-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-shell {
+        border-radius: 20px;
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+        width: 100%;
+      }
+
+      .nav-shell.open .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.5rem;
+      }
+
+      .nav-shell.open .nav-cta {
+        display: inline-flex;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .dna-svg, .status-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navegación -->
+  <header>
+    <div class="container">
+      <nav class="nav-shell" id="navShell" aria-label="Navegación principal">
+        <a href="#inicio" class="logo">
+          <span class="logo-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 15c6.667-6 13.333 0 20-6" />
+              <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" />
+              <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" />
+              <path d="M17 6l-2.5-2.5" />
+              <path d="M14 8l-1-1" />
+              <path d="M7 18l2.5 2.5" />
+              <path d="M3.5 14.5l.5.5" />
+              <path d="M20 9l.5.5" />
+              <path d="M6.5 12.5l1 1" />
+              <path d="M16.5 10.5l1 1" />
+              <path d="M10 16l1.5 1.5" />
+            </svg>
+          </span>
+          <span>Selene Montes</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+        <ul class="nav-links">
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#formacion">Trayectoria</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#colaboracion">Colaboración</a></li>
+        </ul>
+
+        <a href="#contacto" class="nav-cta">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <div class="reveal visible">
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Estudiante de Ingeniería Biológica · 4.º Semestre
+        </span>
+
+        <h1>
+          Conectando la <span class="gradient-text">genética, medicina</span> y tecnología STEM.
+        </h1>
+
+        <p class="hero-lead">
+          Hola, soy <strong>Selene Montes</strong>, tengo <strong>19 años</strong>. Estudio <strong>Ingeniería Biológica</strong>,
+          me encanta la <strong>medicina</strong>, me apasiona la parte <strong>genética</strong> de mi carrera y cuento con un
+          <strong>certificado STEM en Robótica e Inteligencia Artificial</strong>.
+        </p>
+
+        <div class="hero-tags">
+          <span class="mini-tag">🧬 Genética</span>
+          <span class="mini-tag">🩺 Medicina</span>
+          <span class="mini-tag">🤖 Robótica</span>
+          <span class="mini-tag">🧠 Inteligencia Artificial</span>
+        </div>
+
+        <div class="btn-group">
+          <a href="#formacion" class="btn btn-primary">Ver mi trayectoria</a>
+          <a href="#proyectos" class="btn btn-outline">Explorar proyectos</a>
+        </div>
+      </div>
+
+      <!-- Tarjeta visual de perfil -->
+      <aside class="hero-card reveal visible" aria-label="Resumen de perfil">
+        <div class="dna-banner">
+          <div>
+            <div class="dna-banner-title">Perfil Académico</div>
+            <div class="dna-banner-sub">Bioingeniería + STEM</div>
+          </div>
+          <svg class="dna-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 8c0 14 28 14 28 24S18 42 18 56" />
+            <path d="M46 8c0 14-28 14-28 24s28 10 28 24" stroke="#818cf8" />
+            <line x1="21" y1="14" x2="43" y2="14" stroke-opacity="0.7" />
+            <line x1="26" y1="22" x2="38" y2="22" stroke-opacity="0.7" />
+            <line x1="26" y1="42" x2="38" y2="42" stroke-opacity="0.7" />
+            <line x1="21" y1="50" x2="43" y2="50" stroke-opacity="0.7" />
+          </svg>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-box">
+            <div class="stat-label">Edad</div>
+            <div class="stat-value">19 años</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Semestre</div>
+            <div class="stat-value">4.º Semestre</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Ciudad de origen</div>
+            <div class="stat-value">Manizales, Colombia</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Enfoque clave</div>
+            <div class="stat-value">Genética &amp; Medicina</div>
+          </div>
+          <div class="stat-box full">
+            <div class="stat-label">Carrera Universitaria</div>
+            <div class="stat-value">Ingeniería Biológica · Ciencias de la Vida</div>
+          </div>
+          <div class="stat-box full">
+            <div class="stat-label">Certificación Reciente</div>
+            <div class="stat-value">STEM en Robótica e Inteligencia Artificial</div>
+          </div>
+          <div class="stat-box full">
+            <div class="stat-label">Colegio</div>
+            <div class="stat-value">Liceo Arquidiocesano de Manizales</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Sobre mí -->
+    <section id="sobre-mi" class="block reveal">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Sobre mí</span>
+          <h2 class="section-title">Ciencia con propósito humano y tecnológico</h2>
+        </div>
+        <p class="section-desc">
+          Un perfil multidisciplinario que une las ciencias de la vida con la innovación tecnológica.
+        </p>
+      </div>
+
+      <div class="about-layout">
+        <div class="glass-card about-copy">
+          <p>
+            Soy <strong>Selene Montes</strong>, tengo 19 años y soy egresada del
+            <strong>Colegio Liceo Arquidiocesano de Manizales</strong>. Actualmente curso el
+            <strong>4.º semestre de Ingeniería Biológica</strong>.
+          </p>
+          <p>
+            Me encanta el mundo de la <strong>medicina</strong> y encuentro fascinante la
+            <strong>genética</strong> dentro de mi carrera, porque nos permite entender los mecanismos fundamentales de la salud y abrir nuevas posibilidades en diagnóstico y biotecnología.
+          </p>
+          <p>
+            Además, recientemente obtuve un <strong>certificado STEM en Robótica e Inteligencia Artificial</strong>, lo que me impulsa a explorar cómo la automatización y los modelos inteligentes pueden potenciar la investigación biológica y médica.
+          </p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar-card">
+            <div class="pillar-icon icon-bio" aria-hidden="true">🧬</div>
+            <div>
+              <h3>Genética &amp; Bioingeniería</h3>
+              <p>Interés especial en biología molecular, procesos genéticos y diseño de soluciones biotecnológicas.</p>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon icon-med" aria-hidden="true">🩺</div>
+            <div>
+              <h3>Pasión por la Medicina</h3>
+              <p>Motivada por aportar al bienestar humano conectando la ciencia biológica con aplicaciones clínicas.</p>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon icon-stem" aria-hidden="true">🤖</div>
+            <div>
+              <h3>Robótica e Inteligencia Artificial</h3>
+              <p>Formación certificada en STEM para integrar tecnología, pensamiento lógico e IA en proyectos científicos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visión y proyección -->
+      <div class="vision-grid">
+        <article class="vision-card">
+          <span class="vision-step">Enfoque actual</span>
+          <h3>Base sólida en bioingeniería</h3>
+          <p>
+            Consolidar mis conocimientos de 4.º semestre en genética, biología molecular, bioquímica y trabajo riguroso de laboratorio.
+          </p>
+        </article>
+
+        <article class="vision-card">
+          <span class="vision-step">Puente interdisciplinario</span>
+          <h3>Salud + Robótica e IA</h3>
+          <p>
+            Explorar cómo la inteligencia artificial y la robótica pueden apoyar el análisis genético, el diagnóstico médico y la automatización científica.
+          </p>
+        </article>
+
+        <article class="vision-card">
+          <span class="vision-step">Proyección</span>
+          <h3>Investigación con impacto</h3>
+          <p>
+            Participar en semilleros de investigación y proyectos biomédicos orientados al bienestar humano y la medicina del futuro.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Formación y Certificaciones -->
+    <section id="formacion" class="block reveal">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Trayectoria</span>
+          <h2 class="section-title">Formación académica y certificaciones</h2>
+        </div>
+        <p class="section-desc">
+          Mi recorrido educativo desde el colegio hasta mi formación universitaria y certificación STEM.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <span class="timeline-meta">En curso · 4.º Semestre</span>
+          <h3>Ingeniería Biológica</h3>
+          <div class="timeline-place">Pregrado universitario · <!-- Agrega aquí tu universidad --></div>
+          <p>
+            Formación integral en biología celular y molecular, química, bioquímica, cálculo y fundamentos de ingeniería, con especial entusiasmo por la genética y su aplicación en el área de la medicina.
+          </p>
+        </article>
+
+        <article class="timeline-item stem">
+          <span class="timeline-meta">Certificación reciente</span>
+          <h3>Certificado STEM en Robótica e Inteligencia Artificial</h3>
+          <div class="timeline-place">Programa de formación STEM</div>
+          <p>
+            Competencias en fundamentos de robótica, pensamiento computacional, resolución de retos tecnológicos y conceptos aplicados de inteligencia artificial.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-meta">Educación media</span>
+          <h3>Colegio Liceo Arquidiocesano de Manizales</h3>
+          <div class="timeline-place">Manizales, Colombia</div>
+          <p>
+            Formación escolar que consolidó mi disciplina académica, mi interés por las ciencias naturales y mi vocación científica.
+          </p>
+        </article>
+      </div>
+
+      <!-- Bloque destacado de certificación -->
+      <div class="cert-spotlight">
+        <div>
+          <span class="eyebrow">Logro destacado</span>
+          <h3>Certificado STEM: Robótica e Inteligencia Artificial</h3>
+          <p>
+            Esta formación complementa mi carrera en Ingeniería Biológica, dándome herramientas tecnológicas para abordar problemas biológicos y médicos desde una perspectiva moderna e interdisciplinaria.
+          </p>
+        </div>
+
+        <ul class="cert-list">
+          <li><span>⚙️</span> Fundamentos de robótica y sistemas automatizados</li>
+          <li><span>🧠</span> Principios de inteligencia artificial y lógica de datos</li>
+          <li><span>🔬</span> Integración STEM aplicada a ciencia y salud</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="block reveal">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Competencias</span>
+          <h2 class="section-title">Habilidades, áreas e idiomas</h2>
+        </div>
+        <p class="section-desc">
+          Combinación de conocimientos científicos, formación tecnológica STEM y habilidades personales.
+        </p>
+      </div>
+
+      <div class="skills-columns three-cols">
+        <div class="glass-card skill-group">
+          <h3>🧬 Biología, Genética y Medicina</h3>
+          <div class="chip-wrap">
+            <span class="chip">Genética</span>
+            <span class="chip">Biología Celular y Molecular</span>
+            <span class="chip">Medicina y Salud</span>
+            <span class="chip">Bioquímica</span>
+            <span class="chip">Prácticas de Laboratorio</span>
+            <span class="chip">Método Científico</span>
+            <span class="chip">Lectura Científica</span>
+          </div>
+        </div>
+
+        <div class="glass-card skill-group">
+          <h3>🤖 Tecnología STEM, Robótica e IA</h3>
+          <div class="chip-wrap">
+            <span class="chip">Robótica</span>
+            <span class="chip">Inteligencia Artificial</span>
+            <span class="chip">Pensamiento Computacional</span>
+            <span class="chip">Análisis de Datos</span>
+            <span class="chip">Automatización Básica</span>
+            <span class="chip">Resolución de Problemas</span>
+          </div>
+        </div>
+
+        <div class="glass-card skill-group">
+          <h3>🌐 Competencias e Idiomas</h3>
+          <div class="chip-wrap">
+            <span class="chip">Español (Nativo)</span>
+            <span class="chip">Inglés (En formación)</span>
+            <span class="chip">Pensamiento Crítico</span>
+            <span class="chip">Trabajo en Equipo</span>
+            <span class="chip">Comunicación Científica</span>
+            <span class="chip">Aprendizaje Continuo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="block reveal">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Portafolio</span>
+          <h2 class="section-title">Proyectos e iniciativas</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar proyectos">
+          <button class="filter-btn active" type="button" data-filter="all">Todos</button>
+          <button class="filter-btn" type="button" data-filter="bio">Genética &amp; Bio</button>
+          <button class="filter-btn" type="button" data-filter="med">Medicina</button>
+          <button class="filter-btn" type="button" data-filter="stem">Robótica &amp; IA</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Proyecto 1 -->
+        <article class="project-card" data-category="bio">
+          <div>
+            <span class="project-tag">Genética &amp; Bio</span>
+            <h3>Análisis Genético y Molecular</h3>
+            <p>
+              Espacio listo para documentar una práctica o proyecto de laboratorio en genética: objetivo, protocolo experimental y conclusiones clave.
+            </p>
+            <ul class="project-meta-list">
+              <li>Genética</li>
+              <li>Laboratorio</li>
+              <li>4.º Semestre</li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <span>Ingeniería Biológica</span>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener noreferrer">Informe</a>
+              <a href="#" target="_blank" rel="noopener noreferrer">Detalles</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 2 -->
+        <article class="project-card" data-category="stem">
+          <div>
+            <span class="project-tag stem">Robótica &amp; IA</span>
+            <h3>Proyecto STEM: Robótica e IA</h3>
+            <p>
+              Espacio listo para presentar el prototipo o reto desarrollado en tu certificación STEM: problema abordado, diseño y aprendizajes.
+            </p>
+            <ul class="project-meta-list">
+              <li>Robótica</li>
+              <li>Inteligencia Artificial</li>
+              <li>STEM</li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <span>Certificado STEM</span>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener noreferrer">Ver demo</a>
+              <a href="#" target="_blank" rel="noopener noreferrer">Código</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 3 -->
+        <article class="project-card" data-category="med">
+          <div>
+            <span class="project-tag med">Medicina &amp; Salud</span>
+            <h3>Innovación Aplicada a la Salud</h3>
+            <p>
+              Espacio listo para un trabajo académico o revisión bibliográfica que conecte la ingeniería biológica y la genética con la medicina.
+            </p>
+            <ul class="project-meta-list">
+              <li>Medicina</li>
+              <li>Biotecnología</li>
+              <li>Investigación</li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <span>Salud y Ciencia</span>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener noreferrer">Informe</a>
+              <a href="#" target="_blank" rel="noopener noreferrer">Detalles</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Colaboración -->
+    <section id="colaboracion" class="block reveal">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Aportes</span>
+          <h2 class="section-title">¿En qué puedo colaborar?</h2>
+        </div>
+        <p class="section-desc">
+          Áreas en las que me gustaría participar y seguir creciendo académica y profesionalmente.
+        </p>
+      </div>
+
+      <div class="collab-grid">
+        <article class="collab-card">
+          <div aria-hidden="true">🔬</div>
+          <h3>Semilleros de Investigación</h3>
+          <p>Apoyo en revisión científica, análisis experimental y proyectos enfocados en genética y biotecnología.</p>
+        </article>
+
+        <article class="collab-card">
+          <div aria-hidden="true">🩺</div>
+          <h3>Iniciativas de Salud y Medicina</h3>
+          <p>Colaboración en propuestas académicas que acerquen la ingeniería biológica a soluciones médicas.</p>
+        </article>
+
+        <article class="collab-card">
+          <div aria-hidden="true">🤖</div>
+          <h3>Proyectos STEM con IA y Robótica</h3>
+          <p>Participación en retos interdisciplinarios que integren automatización, datos y ciencias de la vida.</p>
+        </article>
+
+        <article class="collab-card">
+          <div aria-hidden="true">📚</div>
+          <h3>Divulgación Científica</h3>
+          <p>Creación de material claro y educativo sobre genética, medicina y tecnología para estudiantes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="block reveal">
+      <div class="contact-panel">
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow">Hablemos</span>
+            <h2 class="section-title">¿Conectamos para investigar o crear?</h2>
+            <p>
+              Estoy abierta a participar en semilleros de investigación, proyectos interdisciplinarios de genética, medicina o iniciativas STEM en robótica e inteligencia artificial.
+            </p>
+
+            <ul class="contact-info-list">
+              <li><span>Nombre</span><strong>Selene Montes (19 años)</strong></li>
+              <li><span>Carrera</span><strong>Ing. Biológica · 4.º Semestre</strong></li>
+              <li><span>Ciudad</span><strong>Manizales, Colombia</strong></li>
+              <li><span>Colegio</span><strong>Liceo Arquidiocesano de Manizales</strong></li>
+            </ul>
+
+            <div class="contact-actions">
+              <a href="mailto:selene@ejemplo.com" class="btn btn-primary">Enviar correo</a>
+              <button type="button" class="btn btn-outline" id="copyEmailBtn" data-email="selene@ejemplo.com">
+                Copiar correo
+              </button>
+            </div>
+
+            <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+
+            <ul class="social-links">
+              <li><a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="#" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="#" target="_blank" rel="noopener noreferrer">ORCID / Google Scholar</a></li>
+            </ul>
+          </div>
+
+          <!-- Formulario rápido -->
+          <form class="contact-form" id="contactForm">
+            <div class="form-field">
+              <label for="senderName">Tu nombre</label>
+              <input id="senderName" name="name" type="text" placeholder="Ej. Laura Gómez" required />
+            </div>
+
+            <div class="form-field">
+              <label for="senderEmail">Tu correo</label>
+              <input id="senderEmail" name="email" type="email" placeholder="tu@correo.com" required />
+            </div>
+
+            <div class="form-field">
+              <label for="senderMessage">Mensaje</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Cuéntame sobre el proyecto, semillero o idea..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Preparar mensaje</button>
+            <div class="form-status" id="formStatus" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 Selene Montes · Ingeniería Biológica, Genética &amp; STEM.</p>
+  </footer>
+
+  <script>
+    // Menú móvil
+    const navShell = document.getElementById("navShell");
+    const menuToggle = document.getElementById("menuToggle");
+
+    if (menuToggle && navShell) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navShell.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navShell.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navShell.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // Filtro de proyectos por categoría
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    // Copiar correo al portapapeles
+    const copyBtn = document.getElementById("copyEmailBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+
+    if (copyBtn && copyFeedback) {
+      copyBtn.addEventListener("click", async () => {
+        const email = copyBtn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          copyFeedback.textContent = `Correo copiado: ${email}`;
+        } catch {
+          copyFeedback.textContent = `Puedes escribir a: ${email}`;
+        }
+        setTimeout(() => {
+          copyFeedback.textContent = "";
+        }, 3000);
+      });
+    }
+
+    // Formulario de contacto rápido (abre cliente de correo con los datos ingresados)
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+
+    if (contactForm && formStatus) {
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("senderName").value.trim();
+        const email = document.getElementById("senderEmail").value.trim();
+        const message = document.getElementById("senderMessage").value.trim();
+
+        const subject = encodeURIComponent(`Contacto desde portafolio — ${name}`);
+        const body = encodeURIComponent(`Nombre: ${name}\nCorreo: ${email}\n\nMensaje:\n${message}`);
+        formStatus.textContent = "Abriendo tu aplicación de correo para enviar el mensaje...";
+        window.location.href = `mailto:selene@ejemplo.com?subject=${subject}&body=${body}`;
+      });
+    }
+
+    // Animación suave al hacer scroll
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
